@@ -1,0 +1,99 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Keil: Build",
+            "type": "shell",
+            "command": "$p = Get-ChildItem -Filter '*.uvprojx' | Select-Object -First 1; if (-not $p) { Write-Error 'No .uvprojx found in MDK-ARM'; exit 1 }; $log = Join-Path $env:TEMP 'uv4_build.log'; Remove-Item $log -ErrorAction SilentlyContinue; $proc = Start-Process -FilePath 'D:\\keil5\\UV4\\UV4.exe' -ArgumentList @('-b', $p.FullName, '-j0', '-o', $log) -Wait -PassThru; if (Test-Path $log) { Get-Content $log }; if ($proc.ExitCode -ge 2) { exit $proc.ExitCode }",
+            "options": {
+                "cwd": "${workspaceFolder}/MDK-ARM",
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": [
+                        "-NoProfile",
+                        "-Command"
+                    ]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": {
+                "owner": "keil-armcc",
+                "fileLocation": [
+                    "relative",
+                    "${workspaceFolder}/MDK-ARM"
+                ],
+                "pattern": {
+                    "regexp": "^(.+)\\((\\d+)\\):\\s+(error|warning):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "severity": 3,
+                    "message": 4
+                }
+            }
+        },
+        {
+            "label": "Keil: Rebuild",
+            "type": "shell",
+            "command": "$p = Get-ChildItem -Filter '*.uvprojx' | Select-Object -First 1; if (-not $p) { Write-Error 'No .uvprojx found in MDK-ARM'; exit 1 }; $log = Join-Path $env:TEMP 'uv4_build.log'; Remove-Item $log -ErrorAction SilentlyContinue; $proc = Start-Process -FilePath 'D:\\keil5\\UV4\\UV4.exe' -ArgumentList @('-r', $p.FullName, '-j0', '-o', $log) -Wait -PassThru; if (Test-Path $log) { Get-Content $log }; if ($proc.ExitCode -ge 2) { exit $proc.ExitCode }",
+            "options": {
+                "cwd": "${workspaceFolder}/MDK-ARM",
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": [
+                        "-NoProfile",
+                        "-Command"
+                    ]
+                }
+            },
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": {
+                "owner": "keil-armcc",
+                "fileLocation": [
+                    "relative",
+                    "${workspaceFolder}/MDK-ARM"
+                ],
+                "pattern": {
+                    "regexp": "^(.+)\\((\\d+)\\):\\s+(error|warning):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "severity": 3,
+                    "message": 4
+                }
+            }
+        },
+        {
+            "label": "Keil: Download (Flash)",
+            "type": "shell",
+            "command": "$p = Get-ChildItem -Filter '*.uvprojx' | Select-Object -First 1; if (-not $p) { Write-Error 'No .uvprojx found in MDK-ARM'; exit 1 }; $log = Join-Path $env:TEMP 'uv4_flash.log'; Remove-Item $log -ErrorAction SilentlyContinue; $proc = Start-Process -FilePath 'D:\\keil5\\UV4\\UV4.exe' -ArgumentList @('-f', $p.FullName, '-j0', '-o', $log) -Wait -PassThru; if (Test-Path $log) { Get-Content $log }; if ($proc.ExitCode -ne 0) { exit $proc.ExitCode }",
+            "options": {
+                "cwd": "${workspaceFolder}/MDK-ARM",
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": [
+                        "-NoProfile",
+                        "-Command"
+                    ]
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/timers.c
+6-1_adc_dma_an\timers.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdlib.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+6-1_adc_dma_an\timers.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
+6-1_adc_dma_an\timers.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+6-1_adc_dma_an\timers.o: ../Core/Inc/FreeRTOSConfig.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h
+6-1_adc_dma_an\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h
